@@ -1,37 +1,14 @@
-# Ignore build artifacts
-/_build/
-/cover/
-/deps/
-/doc/
-/.fetch
-
-# Ignore tmp and logs
-/tmp/
-*.ez
-erl_crash.dump
-
-# Ignore generated static assets (rebuilt in Docker)
-/priv/static/assets/
-/priv/static/cache_manifest.json
-
-# Ignore node_modules (npm install runs in Docker)
-/assets/node_modules/
-
-# Ignore Rust build artifacts (the NIF is rebuilt in Docker)
+# Rust build output (the image builds its own)
 **/target/
-/priv/native/
 
-# Ignore dev/test configs
-/config/*.secret.exs
-/.elixir_ls/
-
-# Ignore git and IDE files
+# Git and editor files
 .git
 .gitignore
 .dockerignore
 Dockerfile
 
-# Ignore CI and docs
+# CI, docs and tests
 *.md
-.formatter.exs
 .github/
+tests/
+justfile

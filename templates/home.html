@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block main %}
+      <section class="hero wrap">
+        <p class="kicker">Founding Engineer · SuperAPI · Melbourne</p>
+        <h1 class="hero__title">Small, careful systems, and the teams that ship them.</h1>
+        <p class="hero__lede">
+          I'm Braidon Whatley, a founding engineer and solution architect. I design and build
+          software, and I lead the people who deliver it.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="text-link" href="#work">Read the work</a>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section id="work" class="band" aria-labelledby="work-title">
+          <div class="band__side">
+            <h2 id="work-title" class="band__title">Selected work</h2>
+            <p class="band__note">Four pieces of work, each with what it changed.</p>
+          </div>
+          <div class="band__main work">
+            <article class="work__item">
+              <p class="work__figure">Thousands</p>
+              <div class="work__body">
+                <h3 class="work__title">A tourism start-up's platform</h3>
+                <p>
+                  Built the platform for an Australian tourism start-up in Elixir, Phoenix LiveView
+                  and PostgreSQL. It launched to thousands of users and then expanded overseas.
+                </p>
+              </div>
+            </article>
+            <article class="work__item">
+              <p class="work__figure">100,000+</p>
+              <div class="work__body">
+                <h3 class="work__title">A marketing platform for Australian businesses</h3>
+                <p>
+                  Led a team of more than 20 to deliver a Salesforce marketing platform serving
+                  over 100,000 businesses across Australia.
+                </p>
+              </div>
+            </article>
+            <article class="work__item">
+              <p class="work__figure">90%</p>
+              <div class="work__body">
+                <h3 class="work__title">Finding the real customer in messy data</h3>
+                <p>
+                  Designed a Go algorithm that identified unique purchasing organisations from
+                  disparate data. It drove 90% of new-business wins for over a year.
+                </p>
+              </div>
+            </article>
+            <article class="work__item">
+              <p class="work__figure">$900K+</p>
+              <div class="work__body">
+                <h3 class="work__title">Accounts paperwork that reads itself</h3>
+                <p>
+                  Delivered an automated accounts payable and receivable OCR system, integrated
+                  with SAP, that saves more than $900K a year.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="now" class="band" aria-labelledby="now-title">
+          <div class="band__side">
+            <h2 id="now-title" class="band__title">Now</h2>
+          </div>
+          <div class="band__main now">
+            <div class="now__item">
+              <h3 class="label">At work</h3>
+              <p>
+                Founding Engineer at <a href="https://superapi.com.au">SuperAPI</a>, building
+                technology from the ground up.
+              </p>
+            </div>
+            <div class="now__item">
+              <h3 class="label">On the side</h3>
+              <p>
+                A chess engine in Rust. It checks every move in
+                <a href="/play">the puzzle on this site</a>.
+              </p>
+            </div>
+            <div class="now__item">
+              <h3 class="label">Reading</h3>
+              <p><cite>Designing Data-Intensive Applications</cite></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="band" aria-labelledby="about-title">
+          <div class="band__side">
+            <h2 id="about-title" class="band__title">About</h2>
+          </div>
+          <div class="band__main about">
+            <p class="about__lede">
+              I work across software engineering, solution architecture and technology leadership.
+            </p>
+            <p>
+              That means deep technical skill, a habit of coaching teams and commercial sense.
+              Before SuperAPI I designed and led complex systems at Woolworths, Winc ANZ and NSW
+              Business Chamber.
+            </p>
+            <dl class="facts">
+              <div class="facts__row">
+                <dt class="label">Engineering</dt>
+                <dd>
+                  Production apps, integrations and tooling in Elixir, Go, Rust, Python and
+                  TypeScript.
+                </dd>
+              </div>
+              <div class="facts__row">
+                <dt class="label">Architecture</dt>
+                <dd>
+                  Microservice and monolithic systems, event-driven design, and cloud across Azure,
+                  GCP and AWS.
+                </dd>
+              </div>
+              <div class="facts__row">
+                <dt class="label">Leadership</dt>
+                <dd>
+                  PMP-certified, with more than ten years of experience. Led teams of more than 20
+                  through transformation and delivery.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="contact__inner wrap">
+          <div class="contact__text">
+            <h2 id="contact-title" class="contact__title">Say hello.</h2>
+            <p>
+              No puzzle in the way. The chess game has
+              <a href="/play">its own page</a> for anyone who wants to play.
+            </p>
+          </div>
+          <div class="contact__links">
+            <a class="btn btn--light" href="mailto:braidon@braidonwhatley.com">Email</a>
+            <a class="btn btn--outline-light" href="https://github.com/braidonw" rel="me noopener">GitHub</a>
+            <a
+              class="btn btn--outline-light"
+              href="https://linkedin.com/in/braidon-whatley-23916574"
+              rel="me noopener"
+            >LinkedIn</a>
+          </div>
+        </div>
+      </section>
+{% endblock %}

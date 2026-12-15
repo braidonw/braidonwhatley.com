@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block main %}
+      <section class="hero hero--compact wrap">
+        <p class="kicker">Chess puzzle</p>
+        <h1 class="hero__title">Beat the board.</h1>
+        <p class="hero__lede">
+          Deliver checkmate before the moves run out. Every position here is a forced win, so it's
+          always possible. My Rust chess engine checks each move.
+        </p>
+      </section>
+
+      <div class="wrap">
+        <section class="puzzle" data-puzzle tabindex="-1" aria-label="Chess puzzle: {{ puzzle.title }}">
+          <div class="puzzle__prompt">
+            <h2 class="puzzle__title">{{ puzzle.title }}</h2>
+            <p class="puzzle__blurb">{{ puzzle.blurb }}</p>
+            <p class="puzzle__meta">
+              <span>{{ side }} to move</span>
+              <span>Mate in {{ puzzle.mate_in }}</span>
+              {%- if solved_note.is_some() %}
+              <span>Solved</span>
+              {%- else %}
+              <span>{{ moves_left }}</span>
+              {%- endif %}
+            </p>
+
+            {%- if let Some(note) = solved_note %}
+            <div class="puzzle__solved">
+              <p class="puzzle__solved-title">Checkmate.</p>
+              <p>{{ note }}</p>
+            </div>
+            {%- endif %}
+
+            <p class="puzzle__status{% if status_is_wrong %} is-wrong{% endif %}" role="status">{{ status }}</p>
+
+            <div class="puzzle__controls">
+              {%- if solved_note.is_some() %}
+              <a class="btn" href="{{ next_href }}" rel="nofollow">Next puzzle</a>
+              <a class="btn btn--outline" href="{{ again_href }}" rel="nofollow">Play it again</a>
+              {%- else %}
+              <a class="btn btn--outline" href="{{ reset_href }}" rel="nofollow">Reset</a>
+              <a class="btn btn--outline" href="{{ next_href }}" rel="nofollow">Next puzzle</a>
+              {%- endif %}
+            </div>
+
+            {%- if let Some(hint) = hint %}
+            <aside class="puzzle__hint">
+              <p class="label">Hint · rated 1640 and falling</p>
+              <p>{{ hint }}</p>
+            </aside>
+            {%- endif %}
+          </div>
+
+          <div class="board">
+            <div class="board__ranks" aria-hidden="true">
+              {%- for rank in ranks %}
+              <span>{{ rank }}</span>
+              {%- endfor %}
+            </div>
+            <div class="board__grid">
+              {%- for cell in cells %}
+              {%- if let Some(href) = cell.href %}
+              <a
+                class="sq{% if cell.dark %} is-dark{% else %} is-light{% endif %}{% if cell.selected %} is-selected{% endif %}{% if cell.target %} is-target{% endif %}{% if cell.movable %} is-movable{% endif %}{% if cell.piece.is_some() %} has-piece{% endif %}"
+                href="{{ href }}"
+                rel="nofollow"
+                data-sq="{{ cell.square }}"
+                aria-label="{{ cell.label }}"
+              >
+              {%- else %}
+              <span
+                class="sq{% if cell.dark %} is-dark{% else %} is-light{% endif %}{% if cell.piece.is_some() %} has-piece{% endif %}"
+                role="img"
+                aria-label="{{ cell.label }}"
+              >
+              {%- endif %}
+                {%- if let Some(piece) = cell.piece %}
+                <span class="piece{% if piece.white %} is-white{% else %} is-black{% endif %}" aria-hidden="true">{{ piece.glyph }}</span>
+                {%- endif %}
+                {%- if cell.target %}
+                <span class="sq__dot" aria-hidden="true"></span>
+                {%- endif %}
+              {%- if cell.href.is_some() %}
+              </a>
+              {%- else %}
+              </span>
+              {%- endif %}
+              {%- endfor %}
+            </div>
+            <div class="board__files" aria-hidden="true">
+              {%- for file in files %}
+              <span>{{ file }}</span>
+              {%- endfor %}
+            </div>
+          </div>
+        </section>
+      </div>
+{% endblock %}
