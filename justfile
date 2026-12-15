@@ -9,7 +9,7 @@ test:
     cargo test --workspace --locked
 
 lint:
-    cargo clippy --workspace --all-targets --locked -- -D warnings
+    cargo clippy -p braidonwhatley --all-targets --no-deps --locked -- -D warnings
 
 # The vendored chess engine keeps its upstream formatting, so only the site
 # crate is formatted here.

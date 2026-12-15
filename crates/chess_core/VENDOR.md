@@ -29,5 +29,5 @@ edit above, then bump the commit hash here. Consumed by the site crate at the
 repository root (`src/puzzle.rs`, `src/pages.rs`), which is exercised by that
 crate's tests alongside `cargo test` in this crate.
 
-The source keeps its upstream formatting, so the site's format check skips this
-crate (`cargo fmt -p braidonwhatley`).
+The source is kept as it is upstream, so the site's format check and lints
+skip this crate. Its tests still run with the rest of the workspace.
