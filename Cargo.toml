@@ -1,19 +1,14 @@
-[workspace]
-members = [".", "crates/chess_core"]
-
 [package]
 name = "braidonwhatley"
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-description = "Braidon Whatley's personal website: a small Axum server with a chess puzzle."
+description = "Braidon Whatley's personal website: a small Axum server."
 publish = false
 
 [dependencies]
 askama = "0.16"
-axum = { version = "0.8", default-features = false, features = ["http1", "query", "tokio"] }
-chess-core = { path = "crates/chess_core" }
-serde = { version = "1", features = ["derive"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
 
 [dev-dependencies]

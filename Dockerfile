@@ -8,9 +8,8 @@ FROM docker.io/rust:${RUST_VERSION}-slim-${DEBIAN_VERSION} AS builder
 WORKDIR /app
 
 # Build the dependencies on their own first, so they stay cached until
-# Cargo.toml, Cargo.lock or the vendored chess engine changes.
+# Cargo.toml or Cargo.lock changes.
 COPY Cargo.toml Cargo.lock ./
-COPY crates crates
 RUN mkdir src \
     && echo 'fn main() {}' > src/main.rs \
     && touch src/lib.rs \

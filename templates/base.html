@@ -21,9 +21,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
     <link rel="stylesheet" href="{{ page.css }}">
-    {%- if let Some(script) = page.script %}
-    <script src="{{ script }}" defer></script>
-    {%- endif %}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +32,6 @@
           <a href="/#work">Work</a>
           <a href="/#now">Now</a>
           <a href="/#about">About</a>
-          <a href="/play">Chess</a>
           <a href="/#contact">Contact</a>
         </nav>
       </div>

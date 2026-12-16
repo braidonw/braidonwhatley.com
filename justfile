@@ -6,18 +6,16 @@ dev:
 check: fmt-check lint test
 
 test:
-    cargo test --workspace --locked
+    cargo test --locked
 
 lint:
-    cargo clippy -p braidonwhatley --all-targets --no-deps --locked -- -D warnings
+    cargo clippy --all-targets --locked -- -D warnings
 
-# The vendored chess engine keeps its upstream formatting, so only the site
-# crate is formatted here.
 fmt:
-    cargo fmt -p braidonwhatley
+    cargo fmt
 
 fmt-check:
-    cargo fmt -p braidonwhatley --check
+    cargo fmt --check
 
 # Build the production image.
 image:

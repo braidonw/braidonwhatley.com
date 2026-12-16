@@ -30,11 +30,9 @@ jobs:
             target
           key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
-      # The vendored chess engine is kept as it is upstream, so the format
-      # check and lints cover the site crate only. Its tests still run.
-      - run: cargo fmt -p braidonwhatley --check
-      - run: cargo clippy -p braidonwhatley --all-targets --no-deps --locked -- -D warnings
-      - run: cargo test --workspace --locked
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
 
   image:
     needs: test
