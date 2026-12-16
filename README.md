@@ -1,18 +1,40 @@
-# App
+# braidonwhatley.com
 
-To start your Phoenix server:
+My personal website: one server-rendered page in one small Rust binary.
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+- **Axum** serves the page, with **Askama** templates compiled in.
+- There is no database and no JavaScript build.
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
+## Running it
 
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
+```sh
+cargo run          # http://localhost:4100
+cargo test
+```
 
-## Learn more
+With [just](https://github.com/casey/just): `just dev`, `just check`.
 
-* Official website: https://www.phoenixframework.org/
-* Guides: https://hexdocs.pm/phoenix/overview.html
-* Docs: https://hexdocs.pm/phoenix
-* Forum: https://elixirforum.com/c/phoenix-forum
-* Source: https://github.com/phoenixframework/phoenix
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `src/main.rs` | Start-up: port, listener, graceful shutdown |
+| `src/pages.rs` | Routes, handlers and view models |
+| `templates/` | Askama templates (`base`, `home`, `not_found`) |
+| `static/` | Stylesheet, favicon and `robots.txt`, compiled into the binary |
+| `tests/site.rs` | End-to-end tests through the router |
+
+## Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `4100` | Port to listen on |
+| `SITE_URL` | `https://braidonwhatley.com` | Origin used for canonical and Open Graph links |
+
+`GET /healthz` answers `ok` for health checks.
+
+## Deploying
+
+Pushing to `main` runs the checks, builds the Docker image, pushes it to GHCR
+and asks Coolify to deploy it (`.github/workflows/deploy.yml`). Pull requests
+run the checks and build the image without pushing or deploying.

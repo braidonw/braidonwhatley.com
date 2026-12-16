@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    {%- if page.noindex %}
+    <meta name="robots" content="noindex, nofollow">
+    {%- endif %}
+    <link rel="canonical" href="{{ page.canonical }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Braidon Whatley">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:url" content="{{ page.canonical }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#F4F5F1">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+    <link rel="stylesheet" href="{{ page.css }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="wrap">
+      <div class="site-head">
+        <a class="site-head__name" href="/">Braidon Whatley</a>
+        <nav class="site-head__nav" aria-label="Main">
+          <a href="/#work">Work</a>
+          <a href="/#now">Now</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {%- block main %}{% endblock %}
+    </main>
+
+    <footer class="site-foot wrap">
+      <span>Braidon Whatley · Melbourne, Australia</span>
+      <span>Built with Rust and Axum</span>
+    </footer>
+  </body>
+</html>

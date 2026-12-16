@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block main %}
+      <section class="hero wrap">
+        <p class="kicker">Founding Engineer · SuperAPI · Melbourne</p>
+        <h1 class="hero__title">Small, careful systems, and the teams that ship them.</h1>
+        <p class="hero__lede">
+          I'm Braidon Whatley, founding engineer at SuperAPI and a 2026 ASFA Future Leader. I
+          design and build the systems that connect payroll software, super funds and the ATO,
+          and I lead the people who deliver them.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="text-link" href="#work">My work</a>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section id="work" class="band" aria-labelledby="work-title">
+          <div class="band__side">
+            <h2 id="work-title" class="band__title">Selected work</h2>
+            <p class="band__note">Recent work at SuperAPI and across the super industry.</p>
+          </div>
+          <div class="band__main work">
+            <article class="work__item">
+              <p class="work__figure">Winner</p>
+              <div class="work__body">
+                <h3 class="work__title">ASFA Future Leaders Competition, 2026</h3>
+                <p>
+                  One of two winners chosen by ASFA's panel, for a proposal to speed up super
+                  death benefit payments by verifying beneficiaries ahead of time on infrastructure
+                  the industry already runs. I pitched it on the main stage at the 2026 ASFA
+                  Conference in Melbourne.
+                </p>
+              </div>
+            </article>
+            <article class="work__item">
+              <p class="work__figure">20,000+</p>
+              <div class="work__body">
+                <h3 class="work__title">The platform behind super onboarding</h3>
+                <p>
+                  As founding engineer at SuperAPI I designed and built the core product: the ATO
+                  services, SuperStream messaging and fund integrations that sit behind employee
+                  onboarding. More than 20,000 employers now use it through their payroll and HR
+                  software.
+                </p>
+              </div>
+            </article>
+            <article class="work__item">
+              <p class="work__figure">10</p>
+              <div class="work__body">
+                <h3 class="work__title">Direct integrations with super funds</h3>
+                <p>
+                  Designed and built direct integrations for member lookups, employee registration
+                  and employer registration. SuperAPI now works with 10 funds, including five of
+                  Australia's six largest by membership.
+                </p>
+              </div>
+            </article>
+            <article class="work__item">
+              <p class="work__figure">7 days</p>
+              <div class="work__body">
+                <h3 class="work__title">Getting the details right before payday</h3>
+                <p>
+                  Payday Super gives employers seven business days to get each contribution into
+                  the fund. I built the SuperStream messaging that checks an employee's fund and
+                  member details first, so the money lands where it should.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="now" class="band" aria-labelledby="now-title">
+          <div class="band__side">
+            <h2 id="now-title" class="band__title">Now</h2>
+          </div>
+          <div class="band__main now">
+            <div class="now__item">
+              <h3 class="label">At work</h3>
+              <p>
+                Founding Engineer at <a href="https://superapi.com.au">SuperAPI</a>, connecting
+                payroll and HR software with super funds and the ATO.
+              </p>
+            </div>
+            <div class="now__item">
+              <h3 class="label">Reading</h3>
+              <p><cite>Designing Data-Intensive Applications</cite></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="band" aria-labelledby="about-title">
+          <div class="band__side">
+            <h2 id="about-title" class="band__title">About</h2>
+          </div>
+          <div class="band__main about">
+            <p class="about__lede">
+              I work across software engineering, solution architecture and technology leadership.
+            </p>
+            <p>
+              That means deep technical skill, a habit of coaching teams and commercial sense.
+              Before SuperAPI I designed and led complex systems at Woolworths, Winc ANZ and NSW
+              Business Chamber.
+            </p>
+            <dl class="facts">
+              <div class="facts__row">
+                <dt class="label">Engineering</dt>
+                <dd>
+                  Production apps, integrations and tooling in Elixir, Go, Rust, Python and
+                  TypeScript.
+                </dd>
+              </div>
+              <div class="facts__row">
+                <dt class="label">Architecture</dt>
+                <dd>
+                  Microservice and monolithic systems, event-driven design, and cloud across Azure,
+                  GCP and AWS.
+                </dd>
+              </div>
+              <div class="facts__row">
+                <dt class="label">Leadership</dt>
+                <dd>
+                  PMP-certified, with more than ten years of experience. Led teams of more than 20
+                  through transformation and delivery.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="contact__inner wrap">
+          <div class="contact__text">
+            <h2 id="contact-title" class="contact__title">Say hi.</h2>
+          </div>
+          <div class="contact__links">
+            <a class="btn btn--light" href="mailto:braidon@braidonwhatley.com">Email</a>
+            <a class="btn btn--outline-light" href="https://github.com/braidonw" rel="me noopener">GitHub</a>
+            <a
+              class="btn btn--outline-light"
+              href="https://linkedin.com/in/braidon-whatley-23916574"
+              rel="me noopener"
+            >LinkedIn</a>
+          </div>
+        </div>
+      </section>
+{% endblock %}
