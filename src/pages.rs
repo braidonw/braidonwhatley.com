@@ -28,8 +28,9 @@ static CSS_HREF: LazyLock<String> =
 static JS_HREF: LazyLock<String> =
     LazyLock::new(|| format!("/assets/play.js?v={:016x}", fnv1a(PLAY_JS.as_bytes())));
 
-const HOME_DESCRIPTION: &str = "Braidon Whatley is a founding engineer and solution architect \
-    in Melbourne who builds small, careful systems and leads the teams that ship them.";
+const HOME_DESCRIPTION: &str = "Braidon Whatley is a founding engineer at SuperAPI in Melbourne \
+    and a 2026 ASFA Future Leader, building the systems that connect payroll software, super \
+    funds and the ATO.";
 const PLAY_DESCRIPTION: &str = "Four forced checkmates to find, checked move by move by a chess \
     engine written in Rust.";
 
